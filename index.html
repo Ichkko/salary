@@ -7,159 +7,159 @@
     <link rel="manifest" href="./manifest.json" />
     <meta name="theme-color" content="#06b6d4" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
-    <link rel="apple-touch-icon" href="./icons/icon-192.png" />
+    <link rel="apple-touch-icon" href="./icons/pro.jpg" />
     <style>
-    * {
-      box-sizing: border-box;
-    }
-    body {
-      font: 16px system-ui;
-      background: #f1f5f9;
-      color: #172033;
-      margin: 0;
-      padding: 24px;
-    }
-    main {
-      max-width: 620px;
-      margin: auto;
-      background: white;
-      padding: 28px;
-      border-radius: 20px;
-      box-shadow: 0 8px 32px #0001;
-    }
-    h1 {
-      font-size: 25px;
-    }
-    label {
-      display: block;
-      margin: 12px 0 5px;
-    }
-    input,
-    select,
-    button {
-      width: 100%;
-      padding: 12px;
-      border: 1px solid #cbd5e1;
-      border-radius: 8px;
-      font: inherit;
-    }
-    section {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-    }
-    p {
-      display: flex;
-      justify-content: space-between;
-      gap: 12px;
-    }
-    output {
-      font-weight: bold;
-    }
-    h2 {
-      color: #047857;
-      font-size: 32px;
-      margin: 8px 0;
-    }
-    button {
-      background: #172033;
-      color: white;
-      cursor: pointer;
-    }
-    small {
-      color: #64748b;
-    }
-    hr {
-      border: 0;
-      border-top: 1px solid #ddd;
-      margin: 24px 0;
-    }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        font: 16px system-ui;
+        background: #f1f5f9;
+        color: #172033;
+        margin: 0;
+        padding: 24px;
+      }
+      main {
+        max-width: 620px;
+        margin: auto;
+        background: white;
+        padding: 28px;
+        border-radius: 20px;
+        box-shadow: 0 8px 32px #0001;
+      }
+      h1 {
+        font-size: 25px;
+      }
+      label {
+        display: block;
+        margin: 12px 0 5px;
+      }
+      input,
+      select,
+      button {
+        width: 100%;
+        padding: 12px;
+        border: 1px solid #cbd5e1;
+        border-radius: 8px;
+        font: inherit;
+      }
+      section {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+      }
+      p {
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+      }
+      output {
+        font-weight: bold;
+      }
+      h2 {
+        color: #047857;
+        font-size: 32px;
+        margin: 8px 0;
+      }
+      button {
+        background: #172033;
+        color: white;
+        cursor: pointer;
+      }
+      small {
+        color: #64748b;
+      }
+      hr {
+        border: 0;
+        border-top: 1px solid #ddd;
+        margin: 24px 0;
+      }
     </style>
   </head>
   <body>
-  <main>
-    <h1>Цалин бодох тооны машин</h1>
-    <form id="f">
-      <b>Үндсэн ажлын хугацаа (илүү цаг оруулахгүй)</b>
-      <section>
-        <div>
-          <label for="h">Цаг</label
-          ><input id="h" type="number" min="0" value="95" />
-        </div>
-        <div>
-          <label for="m">Минут</label
-          ><input id="m" type="number" min="0" value="0" />
-        </div>
-      </section>
-      <br /><b>Илүү ажилласан хугацаа</b>
-      <section>
-        <div>
-          <label for="oh">Цаг</label
-          ><input id="oh" type="number" min="0" value="0" />
-        </div>
-        <div>
-          <label for="om">Минут</label
-          ><input id="om" type="number" min="0" value="0" />
-        </div>
-      </section>
-      <label for="r">Нэг цагийн үнэлгээ (₮)</label
-      ><input id="r" type="number" min="0" value="9500" /><label for="k"
-        >Илүү цагийн коэффициент</label
-      ><select id="k">
-        <option>1</option>
-        <option selected>1.5</option>
-        <option>2</option>
-      </select>
-      <hr />
-      <p>Бодитоор ажилласан хугацаа <output id="actual"></output></p>
-      <p>Үржүүлсэн илүү цаг <output id="extra"></output></p>
-      <p>Цалин бодогдох хугацаа <output id="total"></output></p>
-      <p>Үндсэн цалин <output id="basepay"></output></p>
-      <p>Илүү цагийн цалин <output id="extrapay"></output></p>
-      <small>Нийт цалин</small>
-      <h2 id="pay"></h2>
-      <button type="reset">Анхны утга сэргээх</button>
-    </form>
-    <p><small>НДШ, ХХОАТ болон хоолны завсарлага хасаагүй.</small></p>
-  </main>
-  <script>
-    const $ = (id) => document.getElementById(id),
-      n = (id) => Math.max(0, Number($(id).value) || 0),
-      fmt = (v) => {
-        let s = Math.round(v * 60);
-        return (
-          Math.floor(s / 3600) +
-          " цаг " +
-          Math.floor((s % 3600) / 60) +
-          " мин" +
-          (s % 60 ? " " + (s % 60) + " сек" : "")
-        );
-      },
-      money = (v) =>
-        v.toLocaleString("en-US", { maximumFractionDigits: 2 }) + " ₮";
-    function calc() {
-      let b = n("h") * 60 + n("m"),
-        e = n("oh") * 60 + n("om"),
-        w = e * n("k"),
-        r = n("r");
-      for (let [id, v] of Object.entries({
-        actual: fmt(b + e),
-        extra: fmt(w),
-        total: fmt(b + w),
-        basepay: money((b * r) / 60),
-        extrapay: money((w * r) / 60),
-        pay: money(((b + w) * r) / 60),
-      }))
-        $(id).textContent = v;
-    }
-    $("f").addEventListener("input", calc);
-    $("f").addEventListener("reset", () => setTimeout(calc, 0));
-    calc();
-  </script>
-  <script>
-    if ("serviceWorker" in navigator) {
-      navigator.serviceWorker.register("./sw.js").catch(console.error);
-    }
-  </script>
+    <main>
+      <h1>Цалин бодох тооны машин</h1>
+      <form id="f">
+        <b>Үндсэн ажлын хугацаа (илүү цаг оруулахгүй)</b>
+        <section>
+          <div>
+            <label for="h">Цаг</label
+            ><input id="h" type="number" min="0" value="95" />
+          </div>
+          <div>
+            <label for="m">Минут</label
+            ><input id="m" type="number" min="0" value="0" />
+          </div>
+        </section>
+        <br /><b>Илүү ажилласан хугацаа</b>
+        <section>
+          <div>
+            <label for="oh">Цаг</label
+            ><input id="oh" type="number" min="0" value="0" />
+          </div>
+          <div>
+            <label for="om">Минут</label
+            ><input id="om" type="number" min="0" value="0" />
+          </div>
+        </section>
+        <label for="r">Нэг цагийн үнэлгээ (₮)</label
+        ><input id="r" type="number" min="0" value="9500" /><label for="k"
+          >Илүү цагийн коэффициент</label
+        ><select id="k">
+          <option>1</option>
+          <option selected>1.5</option>
+          <option>2</option>
+        </select>
+        <hr />
+        <p>Бодитоор ажилласан хугацаа <output id="actual"></output></p>
+        <p>Үржүүлсэн илүү цаг <output id="extra"></output></p>
+        <p>Цалин бодогдох хугацаа <output id="total"></output></p>
+        <p>Үндсэн цалин <output id="basepay"></output></p>
+        <p>Илүү цагийн цалин <output id="extrapay"></output></p>
+        <small>Нийт цалин</small>
+        <h2 id="pay"></h2>
+        <button type="reset">Анхны утга сэргээх</button>
+      </form>
+      <p><small>НДШ, ХХОАТ болон хоолны завсарлага хасаагүй.</small></p>
+    </main>
+    <script>
+      const $ = (id) => document.getElementById(id),
+        n = (id) => Math.max(0, Number($(id).value) || 0),
+        fmt = (v) => {
+          let s = Math.round(v * 60);
+          return (
+            Math.floor(s / 3600) +
+            " цаг " +
+            Math.floor((s % 3600) / 60) +
+            " мин" +
+            (s % 60 ? " " + (s % 60) + " сек" : "")
+          );
+        },
+        money = (v) =>
+          v.toLocaleString("en-US", { maximumFractionDigits: 2 }) + " ₮";
+      function calc() {
+        let b = n("h") * 60 + n("m"),
+          e = n("oh") * 60 + n("om"),
+          w = e * n("k"),
+          r = n("r");
+        for (let [id, v] of Object.entries({
+          actual: fmt(b + e),
+          extra: fmt(w),
+          total: fmt(b + w),
+          basepay: money((b * r) / 60),
+          extrapay: money((w * r) / 60),
+          pay: money(((b + w) * r) / 60),
+        }))
+          $(id).textContent = v;
+      }
+      $("f").addEventListener("input", calc);
+      $("f").addEventListener("reset", () => setTimeout(calc, 0));
+      calc();
+    </script>
+    <script>
+      if ("serviceWorker" in navigator) {
+        navigator.serviceWorker.register("./sw.js").catch(console.error);
+      }
+    </script>
   </body>
 </html>
