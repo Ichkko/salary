@@ -1,13 +1,13 @@
-const CACHE = "salary-app-v14";
+const CACHE = "salary-app-v17";
 const FILES = [
   "./",
   "./index.html",
-  "./styles.css?v=14",
+  "./styles.css?v=17",
   "./app.js?v=14",
-  "./manifest.json",
-  "./icons/icon-192.png",
-  "./icons/icon-512.png",
-  "./icons/mascot.png"
+  "./manifest.json?v=17",
+  "./icons/icon-192.png?v=17",
+  "./icons/icon-512.png?v=17",
+  "./icons/mascot.png?v=16"
 ];
 
 self.addEventListener("install", (event) => {

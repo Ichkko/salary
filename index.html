@@ -1,284 +1,679 @@
 <!doctype html>
 <html lang="mn">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#f7f7fc">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <title>Миний өдөр</title>
-  <link rel="manifest" href="./manifest.json">
-  <link rel="icon" href="./icons/icon-192.png">
-  <link rel="apple-touch-icon" href="./icons/icon-192.png">
-  <link rel="stylesheet" href="./styles.css?v=14">
-  <script src="./app.js?v=14" defer></script>
-</head>
-<body>
-  <header class="site-header">
-    <div class="header-inner">
-      <a class="brand" href="#home"><span class="brand-icon" aria-hidden="true">✦</span> Миний өдөр</a>
-      <nav class="navigation" aria-label="Үндсэн цэс">
-        <a href="#home" data-page="home"><span class="icon" data-icon="home" aria-hidden="true"></span>Нүүр</a>
-        <a href="#routine" data-page="routine"><span class="icon" data-icon="routine" aria-hidden="true"></span>Дадал</a>
-        <a href="#calendar" data-page="calendar"><span class="icon" data-icon="calendar" aria-hidden="true"></span>Календарь</a>
-        <a href="#salary" data-page="salary"><span class="icon" data-icon="salary" aria-hidden="true"></span>Цалин</a>
-      </nav>
-      <span class="date-pill" id="header-date"></span>
-    </div>
-  </header>
-
-  <main class="shell">
-    <section id="home" class="page" aria-labelledby="home-title">
-      <div class="page-heading">
-        <h1 id="home-title">Өдрийн төлөвлөгөө</h1>
-        <p id="home-date"></p>
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#f7f7fc" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="MyRoutine" />
+    <title>MyRoutine</title>
+    <link rel="manifest" href="./manifest.json?v=17" />
+    <link
+      rel="icon"
+      href="./icons/purple-star.png"
+      type="image/png"
+      sizes="192x192"
+    />
+    <link rel="apple-touch-icon" href="./icons/purple-star.png" />
+    <link rel="stylesheet" href="./styles.css?v=17" />
+    <script src="./app.js?v=14" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="#home"
+          ><img
+            class="brand-icon"
+            src="./icons/od.jpg"
+            width="37"
+            height="37"
+            alt=""
+          />
+          Миний өдөр</a
+        >
+        <nav class="navigation" aria-label="Үндсэн цэс">
+          <a href="#home" data-page="home"
+            ><span class="icon" data-icon="home" aria-hidden="true"></span
+            >Нүүр</a
+          >
+          <a href="#routine" data-page="routine"
+            ><span class="icon" data-icon="routine" aria-hidden="true"></span
+            >Дадал</a
+          >
+          <a href="#calendar" data-page="calendar"
+            ><span class="icon" data-icon="calendar" aria-hidden="true"></span
+            >Календарь</a
+          >
+          <a href="#salary" data-page="salary"
+            ><span class="icon" data-icon="salary" aria-hidden="true"></span
+            >Цалин</a
+          >
+        </nav>
+        <span class="date-pill" id="header-date"></span>
       </div>
+    </header>
 
-      <div class="dashboard-grid">
-        <div class="planner-column">
-          <article class="card week-card" aria-labelledby="week-title">
-            <div class="calendar-heading">
-              <div>
-                <h2 id="week-title">Долоо хоног</h2>
-                <p id="week-range"></p>
+    <main class="shell">
+      <section id="home" class="page" aria-labelledby="home-title">
+        <header class="hero">
+          <div class="hero-copy">
+            <p class="hero-date" id="home-date"></p>
+            <h1 id="home-title">Өдрийн төлөвлөгөө</h1>
+            <p class="hero-description">
+              Дадал, хийх ажил, ажлын ээлжээ нэг дор хөтлөөрэй.
+            </p>
+          </div>
+          <div class="hero-visual">
+            <img
+              class="hero-mascot"
+              src="./icons/mascot.png?v=16"
+              width="512"
+              height="512"
+              alt="Шар календарь тэвэрсэн цэнхэр одон дүр"
+              decoding="async"
+            />
+          </div>
+        </header>
+
+        <div class="dashboard-grid">
+          <div class="planner-column">
+            <article class="card week-card" aria-labelledby="week-title">
+              <div class="calendar-heading">
+                <div>
+                  <h2 id="week-title">Долоо хоног</h2>
+                  <p id="week-range"></p>
+                </div>
+                <div class="calendar-controls">
+                  <button type="button" class="button pale" id="week-today">
+                    Өнөөдөр
+                  </button>
+                  <button
+                    type="button"
+                    class="icon-button"
+                    id="week-prev"
+                    aria-label="Өмнөх долоо хоног"
+                  >
+                    ‹
+                  </button>
+                  <button
+                    type="button"
+                    class="icon-button"
+                    id="week-next"
+                    aria-label="Дараагийн долоо хоног"
+                  >
+                    ›
+                  </button>
+                </div>
               </div>
-              <div class="calendar-controls">
-                <button type="button" class="button pale" id="week-today">Өнөөдөр</button>
-                <button type="button" class="icon-button" id="week-prev" aria-label="Өмнөх долоо хоног">‹</button>
-                <button type="button" class="icon-button" id="week-next" aria-label="Дараагийн долоо хоног">›</button>
+              <div class="week-days" id="home-week"></div>
+            </article>
+
+            <article
+              class="card schedule-card"
+              aria-labelledby="home-schedule-title"
+            >
+              <div class="schedule-heading">
+                <div class="card-heading">
+                  <span class="tile peach"
+                    ><span
+                      class="icon"
+                      data-icon="clock"
+                      aria-hidden="true"
+                    ></span
+                  ></span>
+                  <div>
+                    <h2 id="home-schedule-title">Өнөөдрийн хийх ажил</h2>
+                    <p id="home-schedule-progress" role="status"></p>
+                  </div>
+                </div>
+                <div class="schedule-actions">
+                  <button
+                    type="button"
+                    class="button dark add-task"
+                    id="home-schedule-add"
+                    aria-label="Төлөвлөгөө нэмэх"
+                  >
+                    <span aria-hidden="true">+</span> Төлөвлөгөө
+                  </button>
+                  <button
+                    type="button"
+                    class="button pale add-task"
+                    id="home-shift-add"
+                    aria-label="Ажлын ээлж нэмэх"
+                  >
+                    <span aria-hidden="true">+</span> Ажлын ээлж
+                  </button>
+                </div>
+              </div>
+              <ul class="timeline" id="home-events"></ul>
+              <a class="text-link" id="home-schedule-link" href="#calendar"
+                >Сарын календарь <span aria-hidden="true">↗</span></a
+              >
+            </article>
+          </div>
+
+          <aside class="planner-column" aria-label="Дадал ба цалин">
+            <article class="card progress-card">
+              <div class="card-heading">
+                <span class="tile mint"
+                  ><span
+                    class="icon"
+                    data-icon="routine"
+                    aria-hidden="true"
+                  ></span
+                ></span>
+                <div>
+                  <h2>Өнөөдрийн дадал</h2>
+                  <p id="progress-caption"></p>
+                </div>
+              </div>
+              <div class="progress-meter" id="progress-meter">
+                <span id="progress-count"></span>
+              </div>
+              <a class="text-link" href="#routine"
+                >Дадал руу очих <span aria-hidden="true">↗</span></a
+              >
+            </article>
+
+            <a class="card salary-shortcut" href="#salary">
+              <span class="tile butter"
+                ><span class="icon" data-icon="salary" aria-hidden="true"></span
+              ></span>
+              <div>
+                <h2>Цалингийн тооцоолуур</h2>
+                <p>Ажилласан цаг, илүү цагаар цалингаа бодоорой.</p>
+              </div>
+              <span class="shortcut-arrow" aria-hidden="true">↗</span>
+            </a>
+          </aside>
+        </div>
+      </section>
+
+      <section id="routine" class="page" aria-labelledby="routine-title" hidden>
+        <div class="page-heading">
+          <h1 id="routine-title">Өдөр тутмын дадал</h1>
+          <p>Хийсэн дадлаа өдөр бүр тэмдэглээрэй.</p>
+        </div>
+        <div class="detail-grid">
+          <article class="card detail-card">
+            <div class="card-heading">
+              <span class="tile mint"
+                ><span
+                  class="icon"
+                  data-icon="routine"
+                  aria-hidden="true"
+                ></span
+              ></span>
+              <div>
+                <h2 id="routine-date"></h2>
+                <p id="routine-progress"></p>
               </div>
             </div>
-            <div class="week-days" id="home-week"></div>
+            <div class="routine-date-controls">
+              <button
+                class="icon-button"
+                id="routine-prev"
+                type="button"
+                aria-label="Өмнөх өдөр"
+              >
+                ‹
+              </button>
+              <label class="sr-only" for="routine-picker">Дадлын өдөр</label>
+              <input id="routine-picker" type="date" />
+              <button
+                class="icon-button"
+                id="routine-next"
+                type="button"
+                aria-label="Дараагийн өдөр"
+              >
+                ›
+              </button>
+              <button class="button pale" id="routine-today" type="button">
+                Өнөөдөр
+              </button>
+            </div>
+            <ul class="item-list" id="routine-list"></ul>
           </article>
+          <article class="card detail-card form-card mint">
+            <h2>Шинэ дадал</h2>
+            <form id="routine-form">
+              <label for="habit-title">Дадлын нэр</label>
+              <input
+                id="habit-title"
+                maxlength="80"
+                placeholder="Жишээ нь 20 минут алхах"
+                required
+              />
+              <label for="habit-time">Цаг (заавал биш)</label>
+              <input type="time" id="habit-time" />
+              <button class="button dark" type="submit">
+                Дадал нэмэх <span aria-hidden="true">+</span>
+              </button>
+            </form>
+          </article>
+        </div>
+      </section>
 
-          <article class="card schedule-card" aria-labelledby="home-schedule-title">
+      <section
+        id="calendar"
+        class="page"
+        aria-labelledby="calendar-title"
+        hidden
+      >
+        <div class="page-heading">
+          <h1 id="calendar-title">Календарь</h1>
+          <p>Өдрөө сонгоод хийх ажлаа товлоорой.</p>
+        </div>
+        <div class="detail-grid calendar-layout">
+          <article class="card detail-card calendar-card">
+            <div class="calendar-heading">
+              <h2 id="calendar-month"></h2>
+              <div class="calendar-controls">
+                <button type="button" class="button pale" id="calendar-today">
+                  Өнөөдөр
+                </button>
+                <button
+                  type="button"
+                  class="icon-button"
+                  id="calendar-prev"
+                  aria-label="Өмнөх сар"
+                >
+                  ‹
+                </button>
+                <button
+                  type="button"
+                  class="icon-button"
+                  id="calendar-next"
+                  aria-label="Дараагийн сар"
+                >
+                  ›
+                </button>
+              </div>
+            </div>
+            <div
+              class="calendar-grid"
+              id="month-days"
+              aria-label="Сарын өдрүүд"
+            ></div>
+          </article>
+          <article class="card detail-card calendar-agenda">
             <div class="schedule-heading">
               <div class="card-heading">
-                <span class="tile peach"><span class="icon" data-icon="clock" aria-hidden="true"></span></span>
-                <div><h2 id="home-schedule-title">Өнөөдрийн хийх ажил</h2><p id="home-schedule-progress" role="status"></p></div>
+                <span class="tile peach"
+                  ><span
+                    class="icon"
+                    data-icon="clock"
+                    aria-hidden="true"
+                  ></span
+                ></span>
+                <div>
+                  <h2 id="agenda-date"></h2>
+                  <p id="agenda-count" role="status"></p>
+                </div>
               </div>
               <div class="schedule-actions">
-                <button type="button" class="button dark add-task" id="home-schedule-add" aria-label="Төлөвлөгөө нэмэх"><span aria-hidden="true">+</span> Төлөвлөгөө</button>
-                <button type="button" class="button pale add-task" id="home-shift-add" aria-label="Ажлын ээлж нэмэх"><span aria-hidden="true">+</span> Ажлын ээлж</button>
+                <button
+                  type="button"
+                  class="button dark add-task"
+                  id="agenda-add"
+                  aria-label="Төлөвлөгөө нэмэх"
+                >
+                  <span aria-hidden="true">+</span> Төлөвлөгөө
+                </button>
+                <button
+                  type="button"
+                  class="button pale add-task"
+                  id="agenda-shift-add"
+                  aria-label="Ажлын ээлж нэмэх"
+                >
+                  <span aria-hidden="true">+</span> Ажлын ээлж
+                </button>
               </div>
             </div>
-            <ul class="timeline" id="home-events"></ul>
-            <a class="text-link" id="home-schedule-link" href="#calendar">Сарын календарь <span aria-hidden="true">↗</span></a>
+            <ul class="timeline" id="agenda-list"></ul>
           </article>
         </div>
+      </section>
 
-        <aside class="planner-column" aria-label="Дадал ба цалин">
-          <article class="hero">
-            <div class="hero-copy">
-              <h2>Өдрөө<br>өөрийнхөөрөө.</h2>
-              <p>Ажлаа товлоод, өдөр тутмын жижиг дадлуудаа хэвшүүлээрэй.</p>
-            </div>
-            <img class="hero-mascot" src="./icons/mascot.png" width="512" height="512" alt="Шар календарь тэвэрсэн цэнхэр одон дүр" decoding="async">
-          </article>
-
-          <article class="card progress-card">
-            <div class="card-heading">
-              <span class="tile mint"><span class="icon" data-icon="routine" aria-hidden="true"></span></span>
-              <div><h2>Өнөөдрийн дадал</h2><p id="progress-caption"></p></div>
-            </div>
-            <div class="progress-meter" id="progress-meter"><span id="progress-count"></span></div>
-            <a class="text-link" href="#routine">Дадал руу очих <span aria-hidden="true">↗</span></a>
-          </article>
-
-          <a class="card salary-shortcut" href="#salary">
-            <span class="tile butter"><span class="icon" data-icon="salary" aria-hidden="true"></span></span>
-            <div><h2>Цалингийн тооцоолуур</h2><p>Ажилласан цаг, илүү цагаар цалингаа бодоорой.</p></div>
-            <span class="shortcut-arrow" aria-hidden="true">↗</span>
-          </a>
-        </aside>
-      </div>
-    </section>
-
-    <section id="routine" class="page" aria-labelledby="routine-title" hidden>
-      <div class="page-heading">
-        <h1 id="routine-title">Өдөр тутмын дадал</h1>
-        <p>Хийсэн дадлаа өдөр бүр тэмдэглээрэй.</p>
-      </div>
-      <div class="detail-grid">
-        <article class="card detail-card">
-          <div class="card-heading">
-            <span class="tile mint"><span class="icon" data-icon="routine" aria-hidden="true"></span></span>
-            <div><h2 id="routine-date"></h2><p id="routine-progress"></p></div>
-          </div>
-          <div class="routine-date-controls">
-            <button class="icon-button" id="routine-prev" type="button" aria-label="Өмнөх өдөр">‹</button>
-            <label class="sr-only" for="routine-picker">Дадлын өдөр</label>
-            <input id="routine-picker" type="date">
-            <button class="icon-button" id="routine-next" type="button" aria-label="Дараагийн өдөр">›</button>
-            <button class="button pale" id="routine-today" type="button">Өнөөдөр</button>
-          </div>
-          <ul class="item-list" id="routine-list"></ul>
-        </article>
-        <article class="card detail-card form-card mint">
-          <h2>Шинэ дадал</h2>
-          <form id="routine-form">
-            <label for="habit-title">Дадлын нэр</label>
-            <input id="habit-title" maxlength="80" placeholder="Жишээ нь 20 минут алхах" required>
-            <label for="habit-time">Цаг (заавал биш)</label>
-            <input type="time" id="habit-time">
-            <button class="button dark" type="submit">Дадал нэмэх <span aria-hidden="true">+</span></button>
-          </form>
-        </article>
-      </div>
-    </section>
-
-    <section id="calendar" class="page" aria-labelledby="calendar-title" hidden>
-      <div class="page-heading">
-        <h1 id="calendar-title">Календарь</h1>
-        <p>Өдрөө сонгоод хийх ажлаа товлоорой.</p>
-      </div>
-      <div class="detail-grid calendar-layout">
-        <article class="card detail-card calendar-card">
-          <div class="calendar-heading">
-            <h2 id="calendar-month"></h2>
-            <div class="calendar-controls">
-              <button type="button" class="button pale" id="calendar-today">Өнөөдөр</button>
-              <button type="button" class="icon-button" id="calendar-prev" aria-label="Өмнөх сар">‹</button>
-              <button type="button" class="icon-button" id="calendar-next" aria-label="Дараагийн сар">›</button>
-            </div>
-          </div>
-          <div class="calendar-grid" id="month-days" aria-label="Сарын өдрүүд"></div>
-        </article>
-        <article class="card detail-card calendar-agenda">
-          <div class="schedule-heading">
-            <div class="card-heading">
-              <span class="tile peach"><span class="icon" data-icon="clock" aria-hidden="true"></span></span>
-              <div><h2 id="agenda-date"></h2><p id="agenda-count" role="status"></p></div>
-            </div>
-            <div class="schedule-actions">
-              <button type="button" class="button dark add-task" id="agenda-add" aria-label="Төлөвлөгөө нэмэх"><span aria-hidden="true">+</span> Төлөвлөгөө</button>
-              <button type="button" class="button pale add-task" id="agenda-shift-add" aria-label="Ажлын ээлж нэмэх"><span aria-hidden="true">+</span> Ажлын ээлж</button>
-            </div>
-          </div>
-          <ul class="timeline" id="agenda-list"></ul>
-        </article>
-      </div>
-    </section>
-
-    <section id="salary" class="page" aria-labelledby="salary-title" hidden>
-      <div class="page-heading">
-        <h1 id="salary-title">Цалингийн тооцоолуур</h1>
-        <p>Нэг өдрийн ажлын цагаа оруулах эсвэл календарийн ээлжээс тооцоорой.</p>
-      </div>
-      <form id="f" class="detail-grid">
-        <div class="card detail-card">
-          <fieldset class="salary-source">
-            <legend>Цагийн мэдээлэл</legend>
-            <div class="source-options">
-              <label><input type="radio" name="salary-source" value="manual" checked> Нэг өдрөөр</label>
-              <label><input type="radio" name="salary-source" id="salary-from-calendar" value="calendar"> Календарийн ээлжээр</label>
-            </div>
-          </fieldset>
-          <fieldset id="salary-manual">
-            <legend>Хуваарьт ажлын хугацаа</legend>
-            <p class="field-note" id="salary-manual-note">7 цаг, хуваарьт цаг хоёрын аль ихээс давсан хэсгийг илүү цагт тооцно.</p>
-            <div class="field-grid">
-              <div><label for="h">Цаг</label><input id="h" type="number" min="0" max="24" step="1" inputmode="numeric" value="0" aria-describedby="salary-manual-note salary-manual-status"></div>
-              <div><label for="m">Минут</label><input id="m" type="number" min="0" max="59" step="1" inputmode="numeric" value="0" aria-describedby="salary-manual-note salary-manual-status"></div>
-            </div>
-          </fieldset>
-          <fieldset id="salary-manual-extension">
-            <legend>Сунгаж ажилласан хугацаа</legend>
-            <div class="field-grid">
-              <div><label for="oh">Цаг</label><input id="oh" type="number" min="0" max="24" step="1" inputmode="numeric" value="0" aria-describedby="salary-manual-status"></div>
-              <div><label for="om">Минут</label><input id="om" type="number" min="0" max="59" step="1" inputmode="numeric" value="0" aria-describedby="salary-manual-status"></div>
-            </div>
-            <p class="salary-period-status" id="salary-manual-status" role="status" hidden></p>
-          </fieldset>
-          <fieldset id="salary-period" hidden>
-            <legend>Тооцох хугацаа</legend>
-            <div class="field-grid">
-              <div><label for="salary-start">Эхлэх өдөр</label><input id="salary-start" type="date"></div>
-              <div><label for="salary-end">Дуусах өдөр</label><input id="salary-end" type="date"></div>
-            </div>
-            <p class="field-note">Ажлын ээлжээр баталгаажуулсан цагийг тооцно.</p>
-            <p class="salary-period-status" id="salary-period-status" role="status"></p>
-          </fieldset>
-          <div class="field-grid rates">
-            <div><label for="r">Нэг цагийн үнэлгээ (₮)</label><input id="r" type="number" min="0" value="9500"></div>
-            <div><label for="k">Илүү цагийн коэффициент</label><select id="k"><option>1</option><option selected>1.5</option><option>2</option></select></div>
-          </div>
-          <button class="button pale reset-button" type="reset">Анхны утга сэргээх</button>
+      <section id="salary" class="page" aria-labelledby="salary-title" hidden>
+        <div class="page-heading">
+          <h1 id="salary-title">Цалингийн тооцоолуур</h1>
+          <p>
+            Нэг өдрийн ажлын цагаа оруулах эсвэл календарийн ээлжээс тооцоорой.
+          </p>
         </div>
-        <div class="card detail-card salary-results">
-          <div class="pay-card">
-            <span class="tile butter"><span class="icon" data-icon="salary" aria-hidden="true"></span></span>
-            <div><h2>Нийт цалин</h2><output id="pay" for="h m oh om r k salary-start salary-end"></output></div>
+        <form id="f" class="detail-grid">
+          <div class="card detail-card">
+            <fieldset class="salary-source">
+              <legend>Цагийн мэдээлэл</legend>
+              <div class="source-options">
+                <label
+                  ><input
+                    type="radio"
+                    name="salary-source"
+                    value="manual"
+                    checked
+                  />
+                  Нэг өдрөөр</label
+                >
+                <label
+                  ><input
+                    type="radio"
+                    name="salary-source"
+                    id="salary-from-calendar"
+                    value="calendar"
+                  />
+                  Календарийн ээлжээр</label
+                >
+              </div>
+            </fieldset>
+            <fieldset id="salary-manual">
+              <legend>Хуваарьт ажлын хугацаа</legend>
+              <p class="field-note" id="salary-manual-note">
+                7 цаг, хуваарьт цаг хоёрын аль ихээс давсан хэсгийг илүү цагт
+                тооцно.
+              </p>
+              <div class="field-grid">
+                <div>
+                  <label for="h">Цаг</label
+                  ><input
+                    id="h"
+                    type="number"
+                    min="0"
+                    max="24"
+                    step="1"
+                    inputmode="numeric"
+                    value="0"
+                    aria-describedby="salary-manual-note salary-manual-status"
+                  />
+                </div>
+                <div>
+                  <label for="m">Минут</label
+                  ><input
+                    id="m"
+                    type="number"
+                    min="0"
+                    max="59"
+                    step="1"
+                    inputmode="numeric"
+                    value="0"
+                    aria-describedby="salary-manual-note salary-manual-status"
+                  />
+                </div>
+              </div>
+            </fieldset>
+            <fieldset id="salary-manual-extension">
+              <legend>Сунгаж ажилласан хугацаа</legend>
+              <div class="field-grid">
+                <div>
+                  <label for="oh">Цаг</label
+                  ><input
+                    id="oh"
+                    type="number"
+                    min="0"
+                    max="24"
+                    step="1"
+                    inputmode="numeric"
+                    value="0"
+                    aria-describedby="salary-manual-status"
+                  />
+                </div>
+                <div>
+                  <label for="om">Минут</label
+                  ><input
+                    id="om"
+                    type="number"
+                    min="0"
+                    max="59"
+                    step="1"
+                    inputmode="numeric"
+                    value="0"
+                    aria-describedby="salary-manual-status"
+                  />
+                </div>
+              </div>
+              <p
+                class="salary-period-status"
+                id="salary-manual-status"
+                role="status"
+                hidden
+              ></p>
+            </fieldset>
+            <fieldset id="salary-period" hidden>
+              <legend>Тооцох хугацаа</legend>
+              <div class="field-grid">
+                <div>
+                  <label for="salary-start">Эхлэх өдөр</label
+                  ><input id="salary-start" type="date" />
+                </div>
+                <div>
+                  <label for="salary-end">Дуусах өдөр</label
+                  ><input id="salary-end" type="date" />
+                </div>
+              </div>
+              <p class="field-note">
+                Ажлын ээлжээр баталгаажуулсан цагийг тооцно.
+              </p>
+              <p
+                class="salary-period-status"
+                id="salary-period-status"
+                role="status"
+              ></p>
+            </fieldset>
+            <div class="field-grid rates">
+              <div>
+                <label for="r">Нэг цагийн үнэлгээ (₮)</label
+                ><input id="r" type="number" min="0" value="9500" />
+              </div>
+              <div>
+                <label for="k">Илүү цагийн коэффициент</label
+                ><select id="k">
+                  <option>1</option>
+                  <option selected>1.5</option>
+                  <option>2</option>
+                </select>
+              </div>
+            </div>
+            <button class="button pale reset-button" type="reset">
+              Анхны утга сэргээх
+            </button>
           </div>
-          <dl>
-            <div><dt>Бодитоор ажилласан хугацаа</dt><dd><output id="actual"></output></dd></div>
-            <div><dt>Үндсэн цаг</dt><dd><output id="regular-time"></output></dd></div>
-            <div><dt>Бодит илүү цаг</dt><dd><output id="raw-extra"></output></dd></div>
-            <div><dt>Үржүүлсэн илүү цаг</dt><dd><output id="extra"></output></dd></div>
-            <div><dt>Цалин бодогдох хугацаа</dt><dd><output id="total"></output></dd></div>
-            <div><dt>Үндсэн цалин</dt><dd><output id="basepay"></output></dd></div>
-            <div><dt>Илүү цагийн цалин</dt><dd><output id="extrapay"></output></dd></div>
-          </dl>
-          <p class="field-note">НДШ, ХХОАТ болон хоолны завсарлага хасаагүй.</p>
+          <div class="card detail-card salary-results">
+            <div class="pay-card">
+              <span class="tile butter"
+                ><span class="icon" data-icon="salary" aria-hidden="true"></span
+              ></span>
+              <div>
+                <h2>Нийт цалин</h2>
+                <output
+                  id="pay"
+                  for="h m oh om r k salary-start salary-end"
+                ></output>
+              </div>
+            </div>
+            <dl>
+              <div>
+                <dt>Бодитоор ажилласан хугацаа</dt>
+                <dd><output id="actual"></output></dd>
+              </div>
+              <div>
+                <dt>Үндсэн цаг</dt>
+                <dd><output id="regular-time"></output></dd>
+              </div>
+              <div>
+                <dt>Бодит илүү цаг</dt>
+                <dd><output id="raw-extra"></output></dd>
+              </div>
+              <div>
+                <dt>Үржүүлсэн илүү цаг</dt>
+                <dd><output id="extra"></output></dd>
+              </div>
+              <div>
+                <dt>Цалин бодогдох хугацаа</dt>
+                <dd><output id="total"></output></dd>
+              </div>
+              <div>
+                <dt>Үндсэн цалин</dt>
+                <dd><output id="basepay"></output></dd>
+              </div>
+              <div>
+                <dt>Илүү цагийн цалин</dt>
+                <dd><output id="extrapay"></output></dd>
+              </div>
+            </dl>
+            <p class="field-note">
+              НДШ, ХХОАТ болон хоолны завсарлага хасаагүй.
+            </p>
+          </div>
+        </form>
+      </section>
+      <p id="storage-warning" role="status" hidden>
+        Браузерт хадгалах боломжгүй байна. Хуудсыг хаавал шинэ өөрчлөлтүүд устаж
+        болзошгүй.
+      </p>
+    </main>
+    <dialog
+      id="event-dialog"
+      class="task-dialog"
+      aria-labelledby="event-form-title"
+      aria-describedby="event-form-date"
+    >
+      <div class="dialog-heading">
+        <div>
+          <h2 id="event-form-title">Төлөвлөгөө нэмэх</h2>
+          <p id="event-form-date"></p>
+        </div>
+        <button
+          class="icon-button"
+          type="button"
+          id="event-cancel"
+          aria-label="Хаах"
+        >
+          ×
+        </button>
+      </div>
+      <form id="event-form">
+        <label for="event-title" id="event-title-label">Хийх ажил</label>
+        <input
+          id="event-title"
+          maxlength="100"
+          placeholder="Жишээ нь багийн уулзалт"
+          required
+          autofocus
+        />
+        <div class="field-grid">
+          <div>
+            <label for="event-time">Эхлэх цаг</label
+            ><input
+              id="event-time"
+              type="text"
+              inputmode="numeric"
+              autocomplete="off"
+              placeholder="09:00"
+              aria-describedby="event-time-note"
+            />
+          </div>
+          <div>
+            <label for="event-end">Дуусах цаг</label
+            ><input
+              id="event-end"
+              type="text"
+              inputmode="numeric"
+              autocomplete="off"
+              placeholder="17:30"
+              aria-describedby="event-time-note"
+            />
+          </div>
+        </div>
+        <p class="field-note" id="event-time-note">
+          24 цагийн хэлбэрээр бичээрэй. Жишээ нь 9, 0900 эсвэл 17:30.
+        </p>
+        <p class="field-note" id="event-shift-note" hidden>
+          Ээлж дуусмагц чагталж, ажилласан цагаа баталгаажуулна.
+        </p>
+        <p class="field-note" id="event-recheck-note" hidden>
+          Хуваарьт цагийг өөрчилбөл ээлжийг дахин чагталж, ажилласан цагаа
+          баталгаажуулна.
+        </p>
+        <fieldset class="step-editor">
+          <legend>Дэд алхам</legend>
+          <div id="event-steps"></div>
+          <button class="button pale" type="button" id="event-step-add">
+            <span aria-hidden="true">+</span> Алхам нэмэх
+          </button>
+        </fieldset>
+        <div class="form-actions">
+          <button class="button dark" type="submit" id="event-submit">
+            Хадгалах
+          </button>
+          <button
+            class="button pale"
+            type="button"
+            id="event-convert"
+            hidden
+          ></button>
+          <button
+            class="button delete-task"
+            type="button"
+            id="event-delete"
+            hidden
+          >
+            Устгах
+          </button>
         </div>
       </form>
-    </section>
-    <p id="storage-warning" role="status" hidden>Браузерт хадгалах боломжгүй байна. Хуудсыг хаавал шинэ өөрчлөлтүүд устаж болзошгүй.</p>
-  </main>
-  <dialog id="event-dialog" class="task-dialog" aria-labelledby="event-form-title" aria-describedby="event-form-date">
-    <div class="dialog-heading">
-      <div>
-        <h2 id="event-form-title">Төлөвлөгөө нэмэх</h2>
-        <p id="event-form-date"></p>
+    </dialog>
+    <dialog
+      id="shift-completion-dialog"
+      class="task-dialog"
+      aria-labelledby="shift-completion-title"
+      aria-describedby="shift-completion-schedule"
+    >
+      <div class="dialog-heading">
+        <div>
+          <h2 id="shift-completion-title">Ажилласан цаг баталгаажуулах</h2>
+          <p id="shift-completion-schedule"></p>
+        </div>
+        <button
+          class="icon-button"
+          type="button"
+          id="shift-completion-cancel"
+          aria-label="Хаах"
+        >
+          ×
+        </button>
       </div>
-      <button class="icon-button" type="button" id="event-cancel" aria-label="Хаах">×</button>
-    </div>
-    <form id="event-form">
-      <label for="event-title" id="event-title-label">Хийх ажил</label>
-      <input id="event-title" maxlength="100" placeholder="Жишээ нь багийн уулзалт" required autofocus>
-      <div class="field-grid">
-        <div><label for="event-time">Эхлэх цаг</label><input id="event-time" type="text" inputmode="numeric" autocomplete="off" placeholder="09:00" aria-describedby="event-time-note"></div>
-        <div><label for="event-end">Дуусах цаг</label><input id="event-end" type="text" inputmode="numeric" autocomplete="off" placeholder="17:30" aria-describedby="event-time-note"></div>
-      </div>
-      <p class="field-note" id="event-time-note">24 цагийн хэлбэрээр бичээрэй. Жишээ нь 9, 0900 эсвэл 17:30.</p>
-      <p class="field-note" id="event-shift-note" hidden>Ээлж дуусмагц чагталж, ажилласан цагаа баталгаажуулна.</p>
-      <p class="field-note" id="event-recheck-note" hidden>Хуваарьт цагийг өөрчилбөл ээлжийг дахин чагталж, ажилласан цагаа баталгаажуулна.</p>
-      <fieldset class="step-editor">
-        <legend>Дэд алхам</legend>
-        <div id="event-steps"></div>
-        <button class="button pale" type="button" id="event-step-add"><span aria-hidden="true">+</span> Алхам нэмэх</button>
-      </fieldset>
-      <div class="form-actions">
-        <button class="button dark" type="submit" id="event-submit">Хадгалах</button>
-        <button class="button pale" type="button" id="event-convert" hidden></button>
-        <button class="button delete-task" type="button" id="event-delete" hidden>Устгах</button>
-      </div>
-    </form>
-  </dialog>
-  <dialog id="shift-completion-dialog" class="task-dialog" aria-labelledby="shift-completion-title" aria-describedby="shift-completion-schedule">
-    <div class="dialog-heading">
-      <div>
-        <h2 id="shift-completion-title">Ажилласан цаг баталгаажуулах</h2>
-        <p id="shift-completion-schedule"></p>
-      </div>
-      <button class="icon-button" type="button" id="shift-completion-cancel" aria-label="Хаах">×</button>
-    </div>
-    <form id="shift-completion-form">
-      <label for="shift-completion-kind">Ээлж хэрхэн дууссан бэ?</label>
-      <select id="shift-completion-kind" autofocus>
-        <option value="scheduled">Хуваарийн дагуу ажилласан</option>
-        <option value="extended">Сунгаж ажилласан</option>
-        <option value="early">Эрт тарсан</option>
-        <option value="plan" id="shift-completion-plan">Ээлжийн бүртгэлээс хасах</option>
-      </select>
-      <div id="shift-completion-end-field" hidden>
-        <label for="shift-completion-end">Бодитоор тарсан цаг</label>
-        <input type="text" id="shift-completion-end" inputmode="numeric" autocomplete="off" placeholder="17:30" aria-describedby="shift-completion-end-note">
-        <p class="field-note" id="shift-completion-end-note">24 цагийн хэлбэрээр бичээрэй. Жишээ нь 17:30 эсвэл 1730.</p>
-      </div>
-      <div class="form-actions">
-        <button class="button dark" type="submit">Баталгаажуулах</button>
-      </div>
-    </form>
-  </dialog>
-</body>
+      <form id="shift-completion-form">
+        <label for="shift-completion-kind">Ээлж хэрхэн дууссан бэ?</label>
+        <select id="shift-completion-kind" autofocus>
+          <option value="scheduled">Хуваарийн дагуу ажилласан</option>
+          <option value="extended">Сунгаж ажилласан</option>
+          <option value="early">Эрт тарсан</option>
+          <option value="plan" id="shift-completion-plan">
+            Ээлжийн бүртгэлээс хасах
+          </option>
+        </select>
+        <div id="shift-completion-end-field" hidden>
+          <label for="shift-completion-end">Бодитоор тарсан цаг</label>
+          <input
+            type="text"
+            id="shift-completion-end"
+            inputmode="numeric"
+            autocomplete="off"
+            placeholder="17:30"
+            aria-describedby="shift-completion-end-note"
+          />
+          <p class="field-note" id="shift-completion-end-note">
+            24 цагийн хэлбэрээр бичээрэй. Жишээ нь 17:30 эсвэл 1730.
+          </p>
+        </div>
+        <div class="form-actions">
+          <button class="button dark" type="submit">Баталгаажуулах</button>
+        </div>
+      </form>
+    </dialog>
+  </body>
 </html>
